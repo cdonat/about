@@ -9,25 +9,20 @@
 var _CUSTOMSIZE_CONFIGURATION_ = {
 
 	domain : {
-		'yourdomain':'your_github_user_id'
+		'https://okunah.de':'cdonat'
 	},
 	// Extend User Information
 	userinfo : {
-		'AndreLion' : {}
+		// 'AndreLion' : {}
 	},
 
 	// the repos you recommend. A thumbup icon will be shown in the repo card
 	recommend : {
-		'about' : true,
-		'css-number-scroll' : true,
-		'html5-localstorage-manager' : true
+	    'ProFed-social/ProFed' : true
 	},
 
 	//the image will be inserted into the repo card
 	image : {
-		'html5-localstorage-manager' : 'http://andrelion.github.io/html5-localstorage-manager/images/localstorage.png',
-		'facebook-weibo-login' : 'https://raw.github.com/AndreLion/facebook-weibo-login/master/screenshot.png',
-		'css-number-scroll' : 'http://andrelion.github.io/css-number-scroll/demo.gif'
 	},
 
 	//the repo will not be listed in your Github About Page
