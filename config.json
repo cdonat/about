@@ -9,16 +9,17 @@
 var _CUSTOMSIZE_CONFIGURATION_ = {
 
 	domain : {
-		'https://okunah.de':'cdonat'
+		// 'https://okunah.de':'cdonat'
 	},
 	// Extend User Information
 	userinfo : {
-		// 'AndreLion' : {}
+		'cdonat' : {}
 	},
 
 	// the repos you recommend. A thumbup icon will be shown in the repo card
 	recommend : {
-	    'ProFed-social/ProFed' : true
+	    'ProFed-social/ProFed' : true,
+		'ProFed' : true
 	},
 
 	//the image will be inserted into the repo card
@@ -27,6 +28,6 @@ var _CUSTOMSIZE_CONFIGURATION_ = {
 
 	//the repo will not be listed in your Github About Page
 	ignore : {
-		'fork-update' : true
+		'fork-update' : false
 	}
 }
