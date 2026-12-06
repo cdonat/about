@@ -198,7 +198,7 @@ var renderRepos = function(){
 	log(repos);
 	var i,l,r,
 		repoFork = [],
-		repoPub = [],
+		repoPub = ['ProFed-social/ProFed'],
 		threshold = -1,
 		score,scores = [],
 		forks,stars,
