@@ -5,7 +5,7 @@
 	<title>About</title>
 	<meta name="description" content="All about me on Github.">
 	<meta name="viewport" content="width=device-width,initial-scale=1">
-	<link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.0.2/css/bootstrap.min.css">
+	<link rel="stylesheet" href="css/bootstrap.min.css">
 	<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -15,25 +15,28 @@
 			<blockquote class="inner" cite="https://api.github.com/zen"><p></p></blockquote>
 			<div class="mb-attribution">
 				<p class="mb-author">Dr. Octocat</p>
-				<cite><a target="blank" href="http://developer.github.com/guides/getting-started/#hello-world/">Zen of Github</a></cite>
+				<cite><a target="_blank" href="http://developer.github.com/guides/getting-started/#hello-world/">Zen of Github</a></cite>
 				<div class="mb-thumb"></div>
 			</div>
 		</div>
 		<div class="namecard box">
 			<div class="inner">
+				<table><tbody id="contribute"></tbody></table>
+				<div class="mask"></div>
 				<div class="row">
 					<div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
 						<img class="avatar" width="80" height="80"/>
-						<a target="blank" href="#" class="btn btn-sm btn-default follow" role="button">Follow</a>
+						<a target="_blank" href="#" class="btn btn-sm btn-default follow" role="button">Follow</a>
 					</div>
 					<div class="col-xs-10 col-sm-10 col-md-10 col-lg-10 detail">
-						<a target="blank" class="name login"></a>
+						<a target="_blank" class="name login"></a>
+						<a class="glyphicon glyphicon-share-alt share-trigger" title="Share this page" href="#share"></a>
 						<span class="company"><span class="glyphicon glyphicon-briefcase"></span><span class="text"></span></span>
 						<span class="location"><span class="glyphicon glyphicon-map-marker"></span><span class="text"></span></span>
-						<a target="blank" class="blog"><span class="glyphicon glyphicon-link"></span><span class="text"></span></a>
-						<a target="blank" class="email"><span class="glyphicon glyphicon-envelope"></span><span class="text"></span></a>
+						<a target="_blank" class="blog"><span class="glyphicon glyphicon-link"></span><span class="text"></span></a>
+						<a target="_blank" class="email"><span class="glyphicon glyphicon-envelope"></span><span class="text"></span></a>
 						<span class="created_at"><span class="glyphicon glyphicon-log-in"></span><span class="text"></span></span>
-						<a target="blank" class="twitter"><i></i><span class="text"></span></a>
+						<a target="_blank" class="twitter"><i></i><span class="text"></span></a>
 					</div>
 				</div>
 				<div class="row static">
@@ -46,7 +49,8 @@
 						<strong>Following</strong>
 					</div>
 					<div class="col-xs-3">
-						<span class="public_repos"></span>
+						<span class="public_repos clearfix"><span class="text"></span> <span class="glyphicon glyphicon-sort-by-alphabet all-repos-trigger" title="View by alphabet"></span></span>
+						
 						<strong>Repos</strong>
 					</div>
 					<div class="col-xs-3">
@@ -62,22 +66,26 @@
 			</div>
 		</div>
 		<div class="repocard box">
-			<a target="blank" href="#" class="btn btn-default btn-xs fork action html_url" role="button">Fork<span class="forks_count"></span></a>
-			<a target="blank" href="#" class="btn btn-default btn-xs star action html_url" role="button">Star<span class="stargazers_count"></span></a>
-			<a target="blank" href="#" class="btn btn-default btn-xs watch action html_url" role="button">Watch<span class="watchers_count"></span></a>
+			<a target="_blank" href="#" class="btn btn-default btn-xs fork action html_url" role="button">Fork<span class="forks_count"></span></a>
+			<a target="_blank" href="#" class="btn btn-default btn-xs star action html_url" role="button">Star<span class="stargazers_count"></span></a>
 			<div class="inner">
 				<span class="repo-name">
-					<span class="glyphicon glyphicon-cutlery fkd" title="Forked"></span>
 					<span class="glyphicon glyphicon-thumbs-up rcmd" title="Author Recommend"></span>
-					<a target="blank" class="name html_url"></a>
+					<a target="_blank" class="name html_url"></a>
 					<span class="language"></span>
 				</span>
 				<hr />
 				<img class="image img-responsive" /> 
-				<span class="homepage"><span class="glyphicon glyphicon-link"></span><a target="blank"></a></span>
+				<span class="homepage"><span class="glyphicon glyphicon-link"></span><a target="_blank"></a></span>
 				<p class="description"></p>
 				<div class="created_at"><span class="text"></span> created.</div>
 				<div class="updated_at"><span class="text"></span> last updated.</div>
+			</div>
+		</div>
+		<div class="forkcard box">
+			<div class="inner">
+				<h4><span class="glyphicon glyphicon-cutlery fkd" title="Forked"></span> Forked <span class="count"></span> Repos:</h4>
+				<div class="repo-name"></div>
 			</div>
 		</div>
 		<div class="norepo resp404 box">
@@ -90,17 +98,39 @@
 			<div class="inner">
 				This is a <a href="https://github.com/AndreLion/about" target="_blank">Github About Page</a> written by <a href="http://andrelion.github.io/about" target="_blank">Andre</a>.
 				<br />
-				Powered by jQuery, Bootstrap, Github API and <a href="packery.metafizzy.co" target="_blank">Packery</a>.
+				Powered by jQuery, Bootstrap, Github API and <a href="http://packery.metafizzy.co" target="_blank">Packery</a>.
 				<br />
-				GPL v3 Licesend.
+				GPL v3 Licensed.
 				<hr />
-				<a target="_top" href="preview/">Preview your own page</a> & <a target="_blank" href="https://github.com/AndreLion/about#how-to-get-your-own-github-about-page">make it real</a>.
+				<a target="_top" href="preview/">Preview your own page</a> &amp; <a target="_blank" href="https://github.com/AndreLion/about#how-to-get-your-own-github-about-page">make it real</a>.
 			</div>
 		</div>
 		<div class="nouser resp404 box">
 			<div class="inner">
 				<img src="http://octodex.github.com/images/octobiwan.jpg" class="img-responsive" />
 				User not Found
+			</div>
+		</div>
+	</div>
+	<div class="all-repos">
+		<div class="panel panel-success">
+			<div class="panel-heading">
+				<button type="button" class="close all-repos-trigger">&times;</button>
+				<h3 class="panel-title">All Public Repositories of <span class="username"></span> by Alphabet</h3>
+			</div>
+			<div class="panel-body">
+			</div>
+		</div>
+	</div>
+	<div class="share">
+		<div class="panel panel-primary">
+			<div class="panel-heading">
+				<button type="button" class="close share-trigger">&times;</button>
+				<h3 class="panel-title">Share This Page to : </h3>
+			</div>
+			<div class="panel-body">
+				<a class="tweet-button" href="https://twitter.com/share?text=Check%20out%20this%20awesome%20Github%20About%20Page.%20Just%20fork%20it!&url=" target="_blank" title="Tweet this page">Tweet</a>
+				<a class="weibo-button" href="http://service.weibo.com/share/share.php?title=来看看我的Github介绍页面，如果你喜欢，你也可以fork一个。&url=" target="_blank" title="分享到微博">Weibo</a>
 			</div>
 		</div>
 	</div>

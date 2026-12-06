@@ -8,19 +8,22 @@ var _CUSTOMSIZE_CONFIGURATION_ = _CUSTOMSIZE_CONFIGURATION_ || {};
 var apiDomain = 'https://api.github.com';
 var username;
 var preview = false;
+var version = null;
 if(location.search.indexOf('?gid=') === 0 ){
 	username = location.search.substr(5);
 	preview = true;
 }else if(location.hostname.indexOf('github.io') !== -1){
 	username = location.hostname.split('.')[0];
+}else if(_CUSTOMSIZE_CONFIGURATION_.domain && _CUSTOMSIZE_CONFIGURATION_.domain[location.hostname]){
+	username = _CUSTOMSIZE_CONFIGURATION_.domain[location.hostname];
 }else{
 	username = 'andrelion';
 }
 var GITHUB_CALLBACK = {};
 var h,w;
-var log = function(s){
+var log = function(){
 	try{
-		console.log(s);
+		console.log.apply(console,arguments);
 	}catch(e){}
 };
 var exceeded = false;
@@ -87,7 +90,7 @@ GITHUB_CALLBACK['_users_'+username]= function(resp){
 	node.find('.created_at .text').text(joined.toLocaleDateString());
 	node.find('.followers').text(user.followers);
 	node.find('.following').text(user.following);
-	node.find('.public_repos').text(user.public_repos);
+	node.find('.public_repos .text').text(user.public_repos);
 	node.find('.public_gists').text(user.public_gists);
 	node.appendTo('body>.content');
 	$('.content').packery('appended',node);
@@ -97,12 +100,16 @@ GITHUB_CALLBACK['_users_'+username]= function(resp){
 		height:h,
 		width:w/2
 	});
+	$('#tpl-wrap .forkcard').css({
+		height:h
+	});
 	$('#progress').css({
 		width:'60%'
 	});
+	$('.all-repos .username').text(user.name);
 	getScript('/users/'+username+'/repos');
 };
-GITHUB_CALLBACK['_users_'+username+'_repos']= function(resp){
+GITHUB_CALLBACK['_users_'+username+'_repos'] = function(resp){
 	if(resp.meta.status === 403){
 		exceeded = true;
 		getScript('/users/'+username+'/repos');
@@ -114,7 +121,39 @@ GITHUB_CALLBACK['_users_'+username+'_repos']= function(resp){
 			full:true
 		});
 	}else{
+		renderAllRepos();
 		renderRepos();
+		getVersion();
+	}
+};
+GITHUB_CALLBACK['_contribute_calendar_data'] = function(data){
+	var html = [];
+	for(var r=0,rows=12;r<rows;r++){
+		html.push('<tr>');
+		for(var c=0,cols=30;c<cols;c++){
+			html.push('<td></td>');
+		}
+		html.push('</tr>');
+	}
+	$('#contribute').html(html.join(''));
+	data = data.splice(data.length-360,data.length);
+	var length = data.length;
+	while(length--){
+		var col = Math.floor(length/12)+1;
+		var row = (length%12)+1;
+		var className = 'c'+(data[length][1]<15?data[length][1]:'top');
+		$('#contribute tr:nth-child('+row+') td:nth-child('+col+')').attr('title',data[length][0]).addClass(className);
+	}
+};
+GITHUB_CALLBACK['version'] = function(data){
+	if(version === null){
+		version = data.version;
+		$.getScript('http://andrelion.github.io/about/version.js');
+	}else{
+		if(version !== data.version){
+			log('new version avalible',data.version);
+			$('.quote .inner p').html('<a href="https://github.com/AndreLion/about#how-to-keep-update">New About Version '+data.version+' is Now Available.</a>');
+		}
 	}
 };
 
@@ -141,12 +180,29 @@ var renderAbout = function(){
 	},1000);
 };
 
+var renderAllRepos = function(){
+	var container = $('.all-repos .panel-body');
+	var currInitial = null;
+	var prevInitial = null;
+	for(var i=0,l=repos.length;i<l;i++){
+		currInitial = repos[i].name[0].toUpperCase();
+		if(currInitial !== prevInitial){
+			container.append('<h4>'+currInitial+'</h4>');
+		}
+		container.append('<a href="'+repos[i].html_url+'" target="_blank">'+repos[i].name+'</a>');
+		prevInitial = currInitial;
+	}
+};
+
 var renderRepos = function(){
 	log(repos);
 	var i,l,r,
+		repoFork = [],
+		repoPub = [],
 		threshold = -1,
 		score,scores = [],
-		forks,stars,watchers;
+		forks,stars,
+		node;
 	if(!repos.length){
 		var node = $('#tpl-wrap .norepo').clone();
 		node.appendTo('body>.content');
@@ -156,17 +212,19 @@ var renderRepos = function(){
 	for(i=0,l=repos.length;i<l;i++){
 		r = repos[i];
 		if(_CUSTOMSIZE_CONFIGURATION_.ignore && _CUSTOMSIZE_CONFIGURATION_.ignore[r.name]){
-			repos.splice(i,1);
-			l--;
 			continue;
 		}
 		forks = r.forks_count;
 		stars = r.stargazers_count;
-		watchers = r.watchers_count;
-		score = forks*10 + stars + watchers;
+		score = forks*10 + stars;
 		r.score = score;
 		if(score != 0){
 			scores.push(score);
+		}
+		if(r.fork){
+			repoFork.push(r);
+		}else{
+			repoPub.push(r);
 		}
 	}
 	scores.sort(function(x,y){return y-x;});
@@ -174,7 +232,8 @@ var renderRepos = function(){
 		//threshold = scores[parseInt(scores.length*0.382,10)-1];
 		threshold = scores[2];
 	}
-	$.each(repos,function(index,repo){
+	repoPub.sort(function(x,y){return y.score-x.score;});
+	$.each(repoPub,function(index,repo){
 		var maxtry = 6;
 		var node = $('#tpl-wrap .repocard').clone();
 		var created = new Date(repo.created_at);
@@ -196,17 +255,16 @@ var renderRepos = function(){
 		}
 		node.find('.stargazers_count').text(repo.stargazers_count);
 		node.find('.updated_at .text').text(updated.toLocaleDateString());
-		node.find('.watchers_count').text(repo.watchers_count);
 		if(repo.language){
 			node.find('.language').text(repo.language);
 		}else{
 			node.find('.language').remove();
 		}
-		if(repo.fork){
+		/*if(repo.fork){
 			node.addClass('forked');
 		}else{
 			node.find('.fkd').remove();
-		}
+		}*/
 		if(threshold !== -1 && repo.score >= threshold){
 			node.addClass('proud').find('.description').addClass('lead');
 		}
@@ -238,6 +296,15 @@ var renderRepos = function(){
 		}
 		$('.content').packery('appended',node);
 	});
+	if(repoFork.length){
+		node = $('#tpl-wrap .forkcard').clone();
+		node.appendTo('body>.content');
+		$.each(repoFork,function(index,r){
+			node.find('.repo-name').append('<a target="_blank" class="name html_url" href="'+r.html_url+'">'+r.name+'</a>');
+		});
+		node.find('.count').text(repoFork.length);
+		$('.content').packery('appended',node);
+	}
 	$('#progress').css({
 		width:'90%'
 	});
@@ -262,6 +329,7 @@ var getZen = function(){
 			var quote = resp;
 			renderZen(quote);
 			getScript('/users/'+username);
+			getCalendar();
 		},
 		error:function(xhr,type,err){
 			if(xhr.status === 403){
@@ -271,10 +339,41 @@ var getZen = function(){
 		}
 	});
 };
+var getCalendar = function(){
+	$.getScript('http://miscellaneous.sinaapp.com/github/calendar.php?username='+username);
+};
+
+var getVersion = function(){
+	setTimeout(function(){
+		$.getScript('version.js',function(){
+		});
+	},2000);
+};
 
 $(function(){
 	$('.content').packery({
 		gutter: 0
 	});
 	getZen();
+	$('body').on('click','.all-repos-trigger',function(){
+		$('.all-repos').toggle();
+	});
+	$('body').on('click','.share-trigger',function(ev){
+		ev.preventDefault();
+		$('.share').toggle();
+	});
+	$('body').on('click',function(ev){
+		var target = $(ev.target);
+		if(!target.closest('.all-repos').length && !target.hasClass('all-repos-trigger')){ 
+			$('.all-repos').hide();
+		}
+		if(!target.closest('.share').length && !target.hasClass('share-trigger')){ 
+			$('.share').hide();
+		}
+	});
+	var url = encodeURIComponent(location.href);
+	var hrefT = $('.tweet-button').attr('href');
+	$('.tweet-button').attr('href',hrefT+url);
+	var hrefW = $('.weibo-button').attr('href');
+	$('.weibo-button').attr('href',hrefW+url);
 });
