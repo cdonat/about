@@ -28,6 +28,6 @@ var _CUSTOMSIZE_CONFIGURATION_ = {
 
 	//the repo will not be listed in your Github About Page
 	ignore : {
-		'fork-update' : false
+		'fork-update' : true
 	}
 }
